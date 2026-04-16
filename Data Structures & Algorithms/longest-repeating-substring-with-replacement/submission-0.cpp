@@ -1,0 +1,18 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int n=s.size();
+        unordered_map<char,int>mpp;
+        int maxf=0, l=0, ans=0;
+        for(int r=0;r<n;r++){
+            mpp[s[r]]++;
+            maxf= max(maxf, mpp[s[r]]);
+            while(r-l+1 - maxf>k){
+                mpp[s[l]]--;
+                l++;
+            }
+            ans = max(ans, r-l+1);
+        }
+        return ans;
+    }
+};
